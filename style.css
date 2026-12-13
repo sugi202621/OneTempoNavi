@@ -1,0 +1,532 @@
+
+/* ==============================
+   全体設定
+============================== */
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+    }
+    
+    html,
+    body {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+    
+	font-family:
+	  -apple-system,
+	  BlinkMacSystemFont,
+	  "Noto Sans JP",
+	  "Yu Gothic",
+	  sans-serif;
+    
+	background: #f5f7fa;
+	color: #202735;
+    }
+    
+    button,
+    input {
+	font: inherit;
+    }
+    
+    button {
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+    }
+    
+    /* ==============================
+	 アプリ全体
+    ============================== */
+    
+    .app {
+	width: 100%;
+	height: 100vh;
+	height: 100dvh;
+    
+	display: flex;
+	flex-direction: column;
+    
+	overflow: hidden;
+    }
+    
+    /* ==============================
+	 ヘッダー
+    ============================== */
+    
+    .header {
+	flex-shrink: 0;
+    
+	min-height: 68px;
+	padding: 10px 18px;
+    
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+    
+	background: #ffffff;
+	border-bottom: 1px solid #e4e8ee;
+    }
+    
+    .header h1 {
+	font-size: 19px;
+	font-weight: 800;
+	letter-spacing: 0.02em;
+    }
+    
+    .header p {
+	margin-top: 3px;
+	font-size: 11px;
+	color: #7b8492;
+    }
+    
+    .header-icon {
+	font-size: 27px;
+    }
+    
+    /* ==============================
+	 地図
+    ============================== */
+    
+    .map-area {
+	flex: 1;
+	min-height: 180px;
+    
+	position: relative;
+	overflow: hidden;
+    }
+    
+    #map {
+	width: 100%;
+	height: 100%;
+    }
+    
+    /* ==============================
+	 操作パネル
+    ============================== */
+    
+    .control-panel {
+	flex-shrink: 0;
+    
+	padding: 15px 16px;
+	padding-bottom: max(15px, env(safe-area-inset-bottom));
+    
+	background: #ffffff;
+    
+	border-top: 1px solid #e4e8ee;
+    
+	box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* ==============================
+	 目的地検索
+    ============================== */
+    
+    .search-area label {
+	display: block;
+    
+	margin-bottom: 7px;
+    
+	font-size: 13px;
+	font-weight: 700;
+    }
+    
+    .search-row {
+	display: flex;
+	gap: 8px;
+    }
+    
+    .search-row input {
+	flex: 1;
+	min-width: 0;
+	height: 48px;
+    
+	padding: 0 13px;
+    
+	border: 1px solid #d9dee7;
+	border-radius: 10px;
+    
+	background: #f8f9fb;
+    
+	font-size: 16px;
+	outline: none;
+    }
+    
+    .search-row input:focus {
+	border-color: #2878ff;
+	background: #ffffff;
+    }
+    
+    .search-button {
+	width: 76px;
+	flex-shrink: 0;
+    
+	border: none;
+	border-radius: 10px;
+    
+	background: #2878ff;
+	color: #ffffff;
+    
+	font-weight: 700;
+	font-size: 15px;
+    }
+    
+    .search-button:active {
+	background: #175dcc;
+    }
+    
+    button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+    }
+    
+    /* ==============================
+	 操作ボタン
+    ============================== */
+    
+    .button-area {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 9px;
+    
+	margin-top: 11px;
+    }
+    
+    .action-button {
+	min-height: 49px;
+    
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+    
+	border: 1px solid #dce2eb;
+	border-radius: 10px;
+    
+	background: #f5f7fa;
+	color: #273246;
+    
+	font-size: 13px;
+	font-weight: 700;
+    }
+    
+    .action-button span {
+	font-size: 17px;
+    }
+    
+    .action-button.primary {
+	background: #eaf2ff;
+	color: #1765d1;
+	border-color: #c8dcff;
+    }
+    
+    .action-button:active {
+	opacity: 0.75;
+    }
+    
+    /* ==============================
+	 音声テストボタン
+    ============================== */
+    
+    .voice-button {
+	width: 100%;
+	min-height: 45px;
+    
+	margin-top: 9px;
+    
+	border: 1px solid #dce2eb;
+	border-radius: 10px;
+    
+	background: #ffffff;
+	color: #39465a;
+    
+	font-size: 13px;
+	font-weight: 700;
+    }
+    
+    .voice-button:active {
+	background: #f0f3f8;
+    }
+    
+    /* ==============================
+	 状態表示
+    ============================== */
+    
+    .status-area {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+    
+	margin-top: 12px;
+	padding: 10px 11px;
+    
+	background: #f5f7fa;
+	border-radius: 8px;
+    
+	min-height: 39px;
+    }
+    
+    .status-dot {
+	flex-shrink: 0;
+    
+	width: 8px;
+	height: 8px;
+    
+	margin-top: 5px;
+    
+	border-radius: 50%;
+	background: #2878ff;
+    }
+    
+    .status-area p {
+	font-size: 12px;
+	line-height: 1.5;
+	color: #485468;
+    }
+    
+    .note {
+	margin-top: 8px;
+    
+	font-size: 10px;
+	line-height: 1.5;
+	color: #929baa;
+    }
+    
+    /* ==============================
+	 PC向け調整
+    ============================== */
+    
+    @media (min-width: 768px) {
+    
+	.header {
+	  padding-left: 28px;
+	  padding-right: 28px;
+	}
+    
+	.header h1 {
+	  font-size: 21px;
+	}
+    
+	.control-panel {
+	  padding: 18px 28px;
+	}
+    
+	.search-area,
+	.button-area,
+	.voice-button,
+	.status-area,
+	.note {
+	  max-width: 900px;
+	  margin-left: auto;
+	  margin-right: auto;
+	}
+    
+	.search-area {
+	  margin-bottom: 0;
+	}
+    
+	.button-area {
+	  margin-top: 12px;
+	}
+    
+	.voice-button {
+	  display: block;
+	  margin-top: 10px;
+	}
+    
+	.status-area {
+	  margin-top: 12px;
+	}
+    
+    }
+    
+    /* ==============================
+	 小さいスマートフォン向け
+    ============================== */
+    
+    @media (max-width: 360px) {
+    
+	.header h1 {
+	  font-size: 17px;
+	}
+    
+	.control-panel {
+	  padding-left: 10px;
+	  padding-right: 10px;
+	}
+    
+	.action-button {
+	  font-size: 11px;
+	}
+    
+	.search-button {
+	  width: 65px;
+	}
+    
+    }
+    /* ==============================
+   スマートフォン画面の最適化
+============================== */
+
+@media (max-width: 767px) {
+
+	.header {
+	  min-height: 60px;
+	  padding: 9px 14px;
+	}
+    
+	.header h1 {
+	  font-size: 18px;
+	}
+    
+	.map-area {
+	  min-height: 180px;
+	}
+    
+	.control-panel {
+	  padding: 12px 12px;
+	  padding-bottom: max(12px, env(safe-area-inset-bottom));
+	}
+    
+	.search-row input {
+	  height: 46px;
+	}
+    
+	.search-button {
+	  min-height: 46px;
+	}
+    
+	.action-button {
+	  min-height: 48px;
+	}
+    
+	.voice-button {
+	  min-height: 43px;
+	}
+    }
+    
+    /* 画面の高さが小さいスマートフォン */
+    
+    @media (max-height: 700px) and (max-width: 767px) {
+    
+	.header {
+	  min-height: 54px;
+	  padding-top: 6px;
+	  padding-bottom: 6px;
+	}
+    
+	.header p {
+	  font-size: 10px;
+	}
+    
+	.control-panel {
+	  padding-top: 8px;
+	}
+    
+	.button-area {
+	  margin-top: 7px;
+	}
+    
+	.voice-button {
+	  margin-top: 7px;
+	}
+    
+	.status-area {
+	  margin-top: 8px;
+	  padding: 7px 9px;
+	}
+    
+	.note {
+	  margin-top: 5px;
+	}
+    }
+    /* ==============================
+   目的地検索候補
+============================== */
+
+.destination-input-wrap {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+    }
+    
+    .destination-input-wrap input {
+	width: 100%;
+    }
+    
+    /* 候補一覧 */
+    .suggestions {
+	display: none;
+    
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	right: 0;
+    
+	z-index: 100;
+    
+	max-height: min(280px, 40vh);
+	overflow-y: auto;
+    
+	background: #ffffff;
+    
+	border: 1px solid #dce2eb;
+	border-radius: 10px;
+    
+	box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    }
+    
+    /* 候補があるとき */
+    .suggestions.is-visible {
+	display: block;
+    }
+    
+    /* 候補1件 */
+    .suggestion-item {
+	display: block;
+    
+	width: 100%;
+	padding: 13px 14px;
+    
+	border: none;
+	border-bottom: 1px solid #edf0f4;
+    
+	background: #ffffff;
+	color: #273246;
+    
+	text-align: left;
+	font-size: 14px;
+	line-height: 1.5;
+    }
+    
+    /* タップ時 */
+    .suggestion-item:active {
+	background: #edf4ff;
+    }
+    
+    .suggestion-item:last-child {
+	border-bottom: none;
+    }
+    /* 検索候補の施設名 */
+.suggestion-name {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	color: #273246;
+    }
+    
+    /* 検索候補の住所 */
+    .suggestion-address {
+	display: block;
+	margin-top: 3px;
+	font-size: 12px;
+	color: #778195;
+    }
+    /* 現在地からの距離 */
+.suggestion-distance {
+	display: block;
+	margin-top: 5px;
+	font-size: 11px;
+	color: #2878ff;
+    }
