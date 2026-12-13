@@ -10,7 +10,7 @@ mapboxgl.accessToken = MAPBOX_TOKEN;
 const map = new mapboxgl.Map({
   container: "map",
   style: "mapbox://styles/mapbox/streets-v12",
-  center: [130.7079, 32.8031],
+  center: [139.7671, 35.6812],
   zoom: 13
 });
 
